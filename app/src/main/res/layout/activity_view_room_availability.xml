@@ -46,4 +46,12 @@
         </LinearLayout>
     </ScrollView>
 
+    <!--Navigation-->
+    <com.google.android.material.navigation.NavigationView
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:id="@+id/navigationView"
+        android:layout_gravity="start"
+        app:menu="@menu/drawer_menu"/>
+
 </androidx.constraintlayout.widget.ConstraintLayout>
