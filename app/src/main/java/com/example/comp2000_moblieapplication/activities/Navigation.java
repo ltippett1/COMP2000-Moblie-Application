@@ -1,4 +1,4 @@
-package com.example.comp2000_moblieapplication;
+package com.example.comp2000_moblieapplication.activities;
 
 import android.os.Bundle;
 
@@ -8,13 +8,15 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class ManageEmployeeBookings extends AppCompatActivity {
+import com.example.comp2000_moblieapplication.R;
+
+public class Navigation extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
-        setContentView(R.layout.activity_manage_employee_bookings);
+        setContentView(R.layout.activity_navigation);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
