@@ -29,7 +29,7 @@ public class BookingDatabaseHelper extends SQLiteOpenHelper {
         //Bookings Table
         String CREATE_BOOKINGS_TABLE =
                 "CREATE TABLE bookings (" +
-                        "bookingId INTEGER PRIMARY KET AUTOINCREMENT, " +
+                        "bookingId INTEGER PRIMARY KEY AUTOINCREMENT, " +
                         "userId INTEGER, " +
                         "roomId INTEGER, " +
                         "date TEXT, " +
