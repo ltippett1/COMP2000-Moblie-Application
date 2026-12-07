@@ -109,7 +109,7 @@ public class RoomDao {
         db.close();
 
         return null;
-    };
+    }
 
 //Adding an update room feature in as even though the rooms for the coursework is fixed if the business was to expand they can add more rooms
 public void updateRoom(Room room) {
