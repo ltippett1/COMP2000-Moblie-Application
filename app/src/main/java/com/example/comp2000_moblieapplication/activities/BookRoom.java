@@ -13,7 +13,18 @@ import com.example.comp2000_moblieapplication.R;
 import android.widget.ImageButton;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+
+import com.example.comp2000_moblieapplication.dao.RoomDao;
 import com.google.android.material.navigation.NavigationView;
+
+/*
+//Test Room database
+import com.example.comp2000_moblieapplication.models.Room;
+import android.util.Log;
+import java.util.List;
+ */
+
+
 
 public class BookRoom extends AppCompatActivity {
     //Adding the variables for the menu button
@@ -23,10 +34,32 @@ public class BookRoom extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_book_room);
+/*
+        //Testing room database
 
+        Log.d("BOOK_ROOM_TEST", "BookRoom activity has opened!");
+
+        RoomDao roomDao = new RoomDao(this);
+
+        List<Room> rooms = roomDao.getAllRooms();
+
+        Log.d(
+                "ROOM_TEST",
+                "Number of rooms: " + rooms.size()
+        );
+
+        for (Room room : rooms) {
+            Log.d(
+                    "ROOM_TEST",
+                    room.getRoomName()
+            );
+        }
+
+ */
         //to find the variables
         drawerLayout = findViewById(R.id.main);
         menuButton = findViewById(R.id.menuButton);
