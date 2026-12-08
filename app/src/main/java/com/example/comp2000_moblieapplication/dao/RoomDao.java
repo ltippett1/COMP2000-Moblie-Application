@@ -111,7 +111,7 @@ public class RoomDao {
         return null;
     }
 
-//Adding an update room feature in as even though the rooms for the coursework is fixed if the business was to expand they can add more rooms
+//Adding an update room feature in as even though the rooms for the coursework is fixed if the business was to expand they can add more rooms and change the capacity
 public void updateRoom(Room room) {
     //Open the database
     SQLiteDatabase db = dbHelper.getWritableDatabase();

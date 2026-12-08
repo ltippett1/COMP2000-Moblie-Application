@@ -75,6 +75,10 @@ public class BookingDatabaseHelper extends SQLiteOpenHelper {
                         "status TEXT)";
 
         db.execSQL(CREATE_BOOKINGS_TABLE);
+
+        //Insert default booking data
+
+
     }
 
     @Override
