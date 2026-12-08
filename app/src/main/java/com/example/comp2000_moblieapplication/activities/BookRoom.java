@@ -14,6 +14,7 @@ import android.widget.ImageButton;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
+import com.example.comp2000_moblieapplication.dao.BookingDao;
 import com.example.comp2000_moblieapplication.dao.RoomDao;
 import com.google.android.material.navigation.NavigationView;
 
@@ -21,7 +22,7 @@ import com.google.android.material.navigation.NavigationView;
 //Test Room database
 import com.example.comp2000_moblieapplication.models.Room;
 
-import java.util.List;
+
  */
 
 /*
@@ -31,7 +32,15 @@ import com.example.comp2000_moblieapplication.repository.UserRepository;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+
+
+ */
+/*
+//Test Booking database
+import com.example.comp2000_moblieapplication.models.Booking;
+import com.example.comp2000_moblieapplication.dao.BookingDao;
 import android.util.Log;
+import java.util.List;
 
  */
 
@@ -121,6 +130,21 @@ public class BookRoom extends AppCompatActivity {
         }
 
  */
+/*
+        //Booking database testing
+        BookingDao bookingDao =
+                new BookingDao(this);
+
+        List<Booking> bookings =
+                bookingDao.getAllBookings();
+
+        Log.d(
+                "BOOKING_TEST",
+                "Bookings = " + bookings.size()
+        );
+
+ */
+
 
         //to find the variables
         drawerLayout = findViewById(R.id.main);

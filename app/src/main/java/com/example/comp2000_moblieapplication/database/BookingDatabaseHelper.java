@@ -7,7 +7,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class BookingDatabaseHelper extends SQLiteOpenHelper {
     //Database Information
     private static final String DATABASE_NAME = "Comp2000.db";
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3;
 
     //Constructor
     public BookingDatabaseHelper(Context context) {
@@ -77,7 +77,17 @@ public class BookingDatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(CREATE_BOOKINGS_TABLE);
 
         //Insert default booking data
+        db.execSQL(
+                "INSERT INTO bookings " +
+                        "(userId, roomId, date, startTime, endTime, reason, status) " +
+                        "VALUES (1, 1, '2026-12-10', '09:00', '10:00', 'Team Meeting', 'Pending')"
+        );
 
+        db.execSQL(
+                "INSERT INTO bookings " +
+                        "(userId, roomId, date, startTime, endTime, reason, status) " +
+                        "VALUES (2, 3, '2026-12-11', '13:00', '14:00', 'Project Planning', 'Approved')"
+        );
 
     }
 
