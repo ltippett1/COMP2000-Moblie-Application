@@ -20,10 +20,17 @@ import com.google.android.material.navigation.NavigationView;
 /*
 //Test Room database
 import com.example.comp2000_moblieapplication.models.Room;
-import android.util.Log;
+
 import java.util.List;
  */
 
+
+//Test Read all User Api
+import com.example.comp2000_moblieapplication.repository.UserRepository;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+import android.util.Log;
 
 
 public class BookRoom extends AppCompatActivity {
@@ -38,6 +45,57 @@ public class BookRoom extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_book_room);
+
+
+        //Testing Api
+        Log.d("API_TEST", "Reached API test code");
+
+        UserRepository userRepository =
+                new UserRepository();
+
+        Call<Object> call =
+                userRepository
+                        .getApiService()
+                        .getAllUsers("25108221");
+
+        call.enqueue(new Callback<Object>() {
+            @Override
+            public void onResponse(
+                    Call<Object> call,
+                    Response<Object> response) {
+
+                Log.d(
+                        "API_TEST",
+                        "Response recieved"
+                );
+
+                if (response.body() != null) {
+                    Log.d(
+                            "API_TEST",
+                            response.body().toString()
+                    );
+                }
+                else {
+                    Log.d(
+                            "API_TEST",
+                            "Body was null"
+                    );
+                }
+            }
+
+            @Override
+            public void onFailure(
+                    Call<Object> call,
+                    Throwable t) {
+
+                Log.e(
+                        "API_TEST",
+                        "Failure: " + t.getMessage()
+                );
+            }
+        });
+
+
 /*
         //Testing room database
 
