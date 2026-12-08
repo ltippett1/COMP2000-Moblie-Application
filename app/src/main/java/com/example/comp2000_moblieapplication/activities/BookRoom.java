@@ -24,13 +24,16 @@ import com.example.comp2000_moblieapplication.models.Room;
 import java.util.List;
  */
 
-
+/*
 //Test Read all User Api
+
 import com.example.comp2000_moblieapplication.repository.UserRepository;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 import android.util.Log;
+
+ */
 
 
 public class BookRoom extends AppCompatActivity {
@@ -46,7 +49,7 @@ public class BookRoom extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_book_room);
 
-
+/*
         //Testing Api
         Log.d("API_TEST", "Reached API test code");
 
@@ -118,6 +121,7 @@ public class BookRoom extends AppCompatActivity {
         }
 
  */
+
         //to find the variables
         drawerLayout = findViewById(R.id.main);
         menuButton = findViewById(R.id.menuButton);
