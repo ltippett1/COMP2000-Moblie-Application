@@ -12,32 +12,41 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="12dp">
-
+<!--Room Name-->
         <TextView
+            android:id="@+id/txtRoomName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Room101"
+            android:text="Meeting Room 1"
+            android:textSize="18sp"
             android:textStyle="bold"/>
-
+<!--Room Type-->
+        <TextView
+            android:id="@+id/txtRoomType"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Type: Meeting"/>
+<!--Capacity-->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="09:00 - 10:00"/>
-
-        <EditText
-            android:layout_width="match_parent"
-            android:layout_height="80dp"
-            android:hint="Booking Reason"/>
-
+            android:id="@+id/txtCapacity"
+            android:text="Capacity: 4"/>
+<!--Availability-->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:id="@+id/txtAvailability"
+            android:layout_marginTop="4dp"
             android:text="Available: Yes"/>
-
+<!--Book Button-->
         <Button
-            android:layout_width="100dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Book"/>
+            android:id="@+id/btnBookRoom"
+            android:layout_marginTop="8dp"
+            android:text="Book Room"/>
 
     </LinearLayout>
 

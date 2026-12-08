@@ -40,9 +40,14 @@ import retrofit2.Response;
 import com.example.comp2000_moblieapplication.models.Booking;
 import com.example.comp2000_moblieapplication.dao.BookingDao;
 import android.util.Log;
-import java.util.List;
 
  */
+
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import com.example.comp2000_moblieapplication.adapter.RoomAdapter;
+import com.example.comp2000_moblieapplication.models.Room;
+import java.util.List;
 
 
 public class BookRoom extends AppCompatActivity {
@@ -51,12 +56,31 @@ public class BookRoom extends AppCompatActivity {
     ImageButton menuButton;
     NavigationView navigationView;
 
+    RecyclerView rvRooms;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_book_room);
+
+        rvRooms = findViewById(R.id.rvRooms);
+
+        RoomDao roomDao =
+                new RoomDao(this);
+
+        List<Room> roomList =
+                roomDao.getAllRooms();
+
+        RoomAdapter roomAdapter =
+                new RoomAdapter(roomList);
+
+        rvRooms.setLayoutManager(
+                new LinearLayoutManager(this)
+        );
+
+        rvRooms.setAdapter(roomAdapter);
 
 /*
         //Testing Api
