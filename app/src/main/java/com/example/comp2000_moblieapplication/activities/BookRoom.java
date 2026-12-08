@@ -18,6 +18,14 @@ import com.example.comp2000_moblieapplication.dao.BookingDao;
 import com.example.comp2000_moblieapplication.dao.RoomDao;
 import com.google.android.material.navigation.NavigationView;
 
+import android.app.AlertDialog;
+import android.view.LayoutInflater;
+import android.widget.EditText;
+import android.widget.Toast;
+import android.view.View;
+
+import com.example.comp2000_moblieapplication.models.Booking;
+
 /*
 //Test Room database
 import com.example.comp2000_moblieapplication.models.Room;
@@ -74,7 +82,11 @@ public class BookRoom extends AppCompatActivity {
                 roomDao.getAllRooms();
 
         RoomAdapter roomAdapter =
-                new RoomAdapter(roomList);
+                new RoomAdapter(
+                        roomList,
+                        room -> {
+
+                        });
 
         rvRooms.setLayoutManager(
                 new LinearLayoutManager(this)
@@ -228,4 +240,57 @@ public class BookRoom extends AppCompatActivity {
             return insets;
         });
     }
+    //Create the booking workflow and allow button to work
+    private void showBookingDialog(Room room) {
+
+        View dialogView =
+                LayoutInflater.from(this)
+                        .inflate(
+                                R.layout.dialog_booking,
+                                null
+                        );
+
+        EditText etDate =
+                dialogView.findViewById(
+                        R.id.etDate
+                );
+
+        EditText etStartTime =
+                dialogView.findViewById(
+                        R.id.etStartTime
+                );
+
+        EditText etEndTime =
+                dialogView.findViewById(
+                        R.id.etEndTime
+                );
+
+        EditText etReason =
+                dialogView.findViewById(
+                        R.id.etReason
+                );
+
+        //To confirm room booking
+        new AlertDialog.Builder(this)
+
+                .setTitle(
+                        "Book " +
+                                room.getRoomName())
+
+                .setView(dialogView)
+
+                .setNegativeButton(
+                        "Cancel",
+                        null
+                )
+
+                .setPositiveButton(
+                        "Confirm",
+                        (dialog, which) -> {
+
+                        })
+                .show();
+
+    }
 }
+

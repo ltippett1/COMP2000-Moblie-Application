@@ -17,9 +17,17 @@ public class RoomAdapter
 
     private List<Room> roomList;
 
-    public RoomAdapter(List<Room> roomList) {
+    //Make book room buttons work
+    private OnBookClickListener listener;
+
+    public interface OnBookClickListener {
+        void onBookClick (Room room);
+    }
+
+    public RoomAdapter(List<Room> roomList, OnBookClickListener listener) {
 
         this.roomList = roomList;
+        this.listener = listener;
     }
 
     public static class RoomViewHolder
@@ -104,6 +112,10 @@ public class RoomAdapter
         holder.txtAvailability.setText(
                 "Available: Yes"
         );
+
+        holder.btnBookRoom.setOnClickListener(v -> {
+            listener.onBookClick(room);
+        });
     }
 
     @Override
