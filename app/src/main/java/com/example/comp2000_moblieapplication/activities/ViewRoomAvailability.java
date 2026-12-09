@@ -15,17 +15,56 @@ import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import com.google.android.material.navigation.NavigationView;
 
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.comp2000_moblieapplication.adapter.AvailabilityAdapter;
+import com.example.comp2000_moblieapplication.dao.BookingDao;
+import com.example.comp2000_moblieapplication.dao.RoomDao;
+import com.example.comp2000_moblieapplication.models.Booking;
+import com.example.comp2000_moblieapplication.models.Room;
+
+import java.util.List;
+
 public class ViewRoomAvailability extends AppCompatActivity {
     //Adding the variables for the menu button
     DrawerLayout drawerLayout;
     ImageButton menuButton;
     NavigationView navigationView;
+    RecyclerView rvAvailability;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_view_room_availability);
+
+        rvAvailability =
+                findViewById(R.id.rvAvailability);
+
+        RoomDao roomDao =
+                new RoomDao(this);
+
+        BookingDao bookingDao =
+                new BookingDao(this);
+
+        List<Room> roomList =
+                roomDao.getAllRooms();
+
+        List<Booking> bookingList =
+                bookingDao.getAllBookings();
+
+        AvailabilityAdapter adapter =
+                new AvailabilityAdapter(
+                        roomList,
+                        bookingList
+                );
+
+        rvAvailability.setLayoutManager(
+                new LinearLayoutManager(this)
+        );
+
+        rvAvailability.setAdapter(adapter);
 
         //to find the variables
         drawerLayout = findViewById(R.id.main);
