@@ -57,6 +57,12 @@ import com.example.comp2000_moblieapplication.adapter.RoomAdapter;
 import com.example.comp2000_moblieapplication.models.Room;
 import java.util.List;
 
+//Allow clickable dates and times
+import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
+import  java.util.Calendar;
+import java.util.Locale;
+
 
 public class BookRoom extends AppCompatActivity {
     //Adding the variables for the menu button
@@ -85,7 +91,7 @@ public class BookRoom extends AppCompatActivity {
                 new RoomAdapter(
                         roomList,
                         room -> {
-
+                            showBookingDialog(room);
                         });
 
         rvRooms.setLayoutManager(
@@ -142,6 +148,8 @@ public class BookRoom extends AppCompatActivity {
                 );
             }
         });
+
+ */
 
 
 /*
@@ -255,15 +263,111 @@ public class BookRoom extends AppCompatActivity {
                         R.id.etDate
                 );
 
+        //Select date
+        etDate.setOnClickListener(v -> {
+            Calendar calendar =
+                    Calendar.getInstance();
+
+            DatePickerDialog datePickerDialog =
+                    new DatePickerDialog(
+                            this,
+                            (view, year, month, dayOfMonth) -> {
+
+                                String date =
+                                        String.format(
+                                                Locale.getDefault(),
+                                                "%02d/%02d/%04d",
+                                                dayOfMonth,
+                                                month + 1,
+                                                year
+                                        );
+
+                                etDate.setText(date);
+
+                            },
+                            calendar.get(Calendar.YEAR),
+                            calendar.get(Calendar.MONTH),
+                            calendar.get(Calendar.DAY_OF_MONTH)
+                            );
+
+                            datePickerDialog.show();
+        });
+
+
+
         EditText etStartTime =
                 dialogView.findViewById(
                         R.id.etStartTime
                 );
 
+        //Select start time
+        etStartTime.setOnClickListener(v -> {
+
+            Calendar calendar =
+                    Calendar.getInstance();
+
+            TimePickerDialog timePickerDialog =
+                    new TimePickerDialog(
+                            this,
+                            (view, hourOfDay, minute) -> {
+
+                                String time =
+                                        String.format(
+                                                Locale.getDefault(),
+                                                "%02d:%02d",
+                                                hourOfDay,
+                                                minute
+                                        );
+
+                                etStartTime.setText(time);
+
+                            },
+                            calendar.get(Calendar.HOUR_OF_DAY),
+                            calendar.get(Calendar.MINUTE),
+                            true);
+
+                            timePickerDialog.show();
+
+        });
+
+
+
         EditText etEndTime =
                 dialogView.findViewById(
                         R.id.etEndTime
                 );
+
+        //Select end time
+        etEndTime.setOnClickListener(v -> {
+
+            Calendar calendar =
+                    Calendar.getInstance();
+
+            TimePickerDialog timePickerDialog =
+                    new TimePickerDialog(
+                            this,
+                            (view, hourOfDay, minute) -> {
+
+                                String time =
+                                        String.format(
+                                                Locale.getDefault(),
+                                                "%02d:%02d",
+                                                hourOfDay,
+                                                minute
+                                        );
+
+                                etEndTime.setText(time);
+
+                            },
+                            calendar.get(Calendar.HOUR_OF_DAY),
+                            calendar.get(Calendar.MINUTE),
+                            true);
+
+            timePickerDialog.show();
+
+        });
+
+
 
         EditText etReason =
                 dialogView.findViewById(
@@ -287,6 +391,53 @@ public class BookRoom extends AppCompatActivity {
                 .setPositiveButton(
                         "Confirm",
                         (dialog, which) -> {
+                            String date =
+                                    etDate.getText().toString();
+
+                            String startTime =
+                                    etStartTime.getText().toString();
+
+                            String endTime =
+                                    etEndTime.getText().toString();
+
+                            String reason =
+                                    etReason.getText().toString();
+
+                            Booking booking =
+                                    new Booking(
+                                            0,
+                                            1,
+                                            room.getRoomId(),
+                                            date,
+                                            startTime,
+                                            endTime,
+                                            reason,
+                                            "Pending"
+                                    );
+
+                            BookingDao bookingDao =
+                                    new BookingDao(this);
+
+                            bookingDao.insertBooking(booking);
+/*
+                            //Test if booking was saved
+                            List<Booking> bookings =
+                                    bookingDao.getAllBookings();
+
+                            Toast.makeText(
+                                    this,
+                                    "Total bookings: " + bookings.size(),
+                                    Toast.LENGTH_LONG
+                            ).show();
+
+ */
+
+                            Toast.makeText(
+                                    this,
+                                    "Booking Created",
+                                    Toast.LENGTH_SHORT
+                            ).show();
+
 
                         })
                 .show();
