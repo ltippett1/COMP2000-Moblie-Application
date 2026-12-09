@@ -15,17 +15,47 @@ import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import com.google.android.material.navigation.NavigationView;
 
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import com.example.comp2000_moblieapplication.adapter.BookingAdapter;
+import com.example.comp2000_moblieapplication.dao.BookingDao;
+import com.example.comp2000_moblieapplication.models.Booking;
+
+import java.util.List;
+
 public class ViewBookedRooms extends AppCompatActivity {
     //Adding the variables for the menu button
     DrawerLayout drawerLayout;
     ImageButton menuButton;
     NavigationView navigationView;
+    RecyclerView rvBookings;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_view_booked_rooms);
+
+        //Link BookingAdapter
+        rvBookings =
+                findViewById(R.id.rvBookings);
+
+        BookingDao bookingDao =
+                new BookingDao(this);
+
+        List<Booking> bookingList =
+                bookingDao.getAllBookings();
+
+        BookingAdapter bookingAdapter =
+                new BookingAdapter(bookingList);
+
+        rvBookings.setLayoutManager(
+                new LinearLayoutManager(this)
+        );
+
+        rvBookings.setAdapter(
+                bookingAdapter
+        );
 
         //to find the variables
         drawerLayout = findViewById(R.id.main);
