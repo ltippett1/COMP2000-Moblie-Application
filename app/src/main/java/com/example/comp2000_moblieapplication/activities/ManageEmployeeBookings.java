@@ -151,10 +151,26 @@ public class ManageEmployeeBookings extends AppCompatActivity {
                                                 year
                                         );
 
-                                //Show selected date
-                                android.widget.Toast.makeText(
+                                //Open the database
+                                BookingDao bookingDao = new BookingDao(this);
+
+                                //Retrieve bookings based on dates
+                                List<Booking> filteredBookings =
+                                        bookingDao.getBookingByDate(date);
+
+                                ManagerBookingAdapter adapter =
+                                        new ManagerBookingAdapter(
+                                                filteredBookings,
+                                                this
+                                        );
+
+                                //Update adapter
+                                rvManagerBookings.setAdapter(adapter);
+
+                                //Show selected date message
+                                Toast.makeText(
                                         this,
-                                        "Selected date: " + date,
+                                        "Found " + filteredBookings.size() + " bookings",
 
                                         Toast.LENGTH_SHORT
                                 ).show();
@@ -166,5 +182,6 @@ public class ManageEmployeeBookings extends AppCompatActivity {
                     );
 
             datePickerDialog.show();
+
         }
     }

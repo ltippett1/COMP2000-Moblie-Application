@@ -26,7 +26,7 @@ public class BookingDao {
         values.put("roomId", booking.getRoomId());
         values.put("date", booking.getDate());
         values.put("startTime", booking.getStartTime());
-        values.put("endTime", booking.getStartTime());
+        values.put("endTime", booking.getEndTime());
         values.put("reason", booking.getReason());
         values.put("status", booking.getStatus());
 
@@ -198,33 +198,38 @@ public class BookingDao {
 
         if (cursor.moveToFirst()) {
 
-            int bookingId = cursor.getInt(0);
-            int userId = cursor.getInt(1);
-            int roomId = cursor.getInt(2);
-            String bookingDate = cursor.getString(3);
-            String startTime = cursor.getString(4);
-            String endTime = cursor.getString(5);
-            String reason = cursor.getString(6);
-            String status = cursor.getString(7);
+            do {
 
-            Booking booking = new Booking(
-                    bookingId,
-                    userId,
-                    roomId,
-                    bookingDate,
-                    startTime,
-                    endTime,
-                    reason,
-                    status
-            );
 
-            //Add booking to the list
-            bookingList.add(booking);
+                int bookingId = cursor.getInt(0);
+                int userId = cursor.getInt(1);
+                int roomId = cursor.getInt(2);
+                String bookingDate = cursor.getString(3);
+                String startTime = cursor.getString(4);
+                String endTime = cursor.getString(5);
+                String reason = cursor.getString(6);
+                String status = cursor.getString(7);
+
+                Booking booking = new Booking(
+                        bookingId,
+                        userId,
+                        roomId,
+                        bookingDate,
+                        startTime,
+                        endTime,
+                        reason,
+                        status
+                );
+
+                //Add booking to the list
+                bookingList.add(booking);
+
+            } while (cursor.moveToNext());
 
         }
-
-        cursor.close();
-        db.close();
+            //Close database resources
+            cursor.close();
+            db.close();
 
         return bookingList;
     }
