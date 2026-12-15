@@ -52,6 +52,33 @@ public class ManageEmployeeBookings extends AppCompatActivity {
             dateBookings();
         });
 
+        //Reset date button
+        Button resetFilter = findViewById(R.id.resetFilter);
+
+        resetFilter.setOnClickListener(v -> {
+
+            //Retrieve bookings
+            BookingDao bookingDao = new BookingDao(this);
+
+            List<Booking> allBookings =
+                    bookingDao.getAllBookings();
+
+            //An adapter containing all the bookings
+            ManagerBookingAdapter adapter =
+                    new ManagerBookingAdapter(
+                            allBookings,
+                            this
+                    );
+
+            rvManagerBookings.setAdapter(adapter);
+
+            Toast.makeText(
+                    this,
+                    "Filter Reset",
+                    Toast.LENGTH_SHORT
+            ).show();
+        });
+
         rvManagerBookings =
                 findViewById(R.id.rvManagerBookings);
 
