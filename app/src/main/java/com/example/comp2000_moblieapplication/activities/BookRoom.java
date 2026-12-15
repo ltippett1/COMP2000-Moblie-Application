@@ -26,6 +26,18 @@ import android.view.View;
 
 import com.example.comp2000_moblieapplication.models.Booking;
 
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import com.example.comp2000_moblieapplication.adapter.RoomAdapter;
+import com.example.comp2000_moblieapplication.models.Room;
+import java.util.List;
+
+//Allow clickable dates and times
+import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
+import java.util.Calendar;
+import java.util.Locale;
+
 /*
 //Test Room database
 import com.example.comp2000_moblieapplication.models.Room;
@@ -50,19 +62,6 @@ import com.example.comp2000_moblieapplication.dao.BookingDao;
 import android.util.Log;
 
  */
-
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-import com.example.comp2000_moblieapplication.adapter.RoomAdapter;
-import com.example.comp2000_moblieapplication.models.Room;
-import java.util.List;
-
-//Allow clickable dates and times
-import android.app.DatePickerDialog;
-import android.app.TimePickerDialog;
-import  java.util.Calendar;
-import java.util.Locale;
-
 
 public class BookRoom extends AppCompatActivity {
     //Adding the variables for the menu button
@@ -293,8 +292,6 @@ public class BookRoom extends AppCompatActivity {
                             datePickerDialog.show();
         });
 
-
-
         EditText etStartTime =
                 dialogView.findViewById(
                         R.id.etStartTime
@@ -366,8 +363,6 @@ public class BookRoom extends AppCompatActivity {
             timePickerDialog.show();
 
         });
-
-
 
         EditText etReason =
                 dialogView.findViewById(

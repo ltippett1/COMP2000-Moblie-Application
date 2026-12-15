@@ -80,13 +80,13 @@ public class BookingDatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(
                 "INSERT INTO bookings " +
                         "(userId, roomId, date, startTime, endTime, reason, status) " +
-                        "VALUES (1, 1, '2026-12-10', '09:00', '10:00', 'Team Meeting', 'Pending')"
+                        "VALUES (1, 1, '10-12-2026', '09:00', '10:00', 'Team Meeting', 'Pending')"
         );
 
         db.execSQL(
                 "INSERT INTO bookings " +
                         "(userId, roomId, date, startTime, endTime, reason, status) " +
-                        "VALUES (2, 3, '2026-12-11', '13:00', '14:00', 'Project Planning', 'Approved')"
+                        "VALUES (2, 3, '11-12-2026', '13:00', '14:00', 'Project Planning', 'Approved')"
         );
 
     }

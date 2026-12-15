@@ -10,6 +10,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp2000_moblieapplication.R;
+
 import android.widget.ImageButton;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -24,6 +25,13 @@ import com.example.comp2000_moblieapplication.adapter.ManagerBookingAdapter;
 
 import java.util.List;
 
+//Allow clickable date
+import android.app.DatePickerDialog;
+import android.widget.Toast;
+import android.widget.Button;
+import java.util.Calendar;
+import java.util.Locale;
+
 public class ManageEmployeeBookings extends AppCompatActivity {
     //Adding the variables for the menu button
     DrawerLayout drawerLayout;
@@ -36,6 +44,13 @@ public class ManageEmployeeBookings extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_manage_employee_bookings);
+
+        //Call date button method
+        Button dateFilter = findViewById(R.id.dateFilter);
+
+        dateFilter.setOnClickListener(v -> {
+            dateBookings();
+        });
 
         rvManagerBookings =
                 findViewById(R.id.rvManagerBookings);
@@ -116,4 +131,40 @@ public class ManageEmployeeBookings extends AppCompatActivity {
             return insets;
         });
     }
-}
+
+    //Allow manager to select a date to find certain rooms
+    private void dateBookings() {
+
+        Calendar calendar = Calendar.getInstance();
+
+            DatePickerDialog datePickerDialog =
+                    new DatePickerDialog(
+                            this,
+                            (view, year, month, dayOfMonth) -> {
+
+                                String date =
+                                        String.format(
+                                                Locale.getDefault(),
+                                                "%02d/%02d/%04d",
+                                                dayOfMonth,
+                                                month + 1,
+                                                year
+                                        );
+
+                                //Show selected date
+                                android.widget.Toast.makeText(
+                                        this,
+                                        "Selected date: " + date,
+
+                                        Toast.LENGTH_SHORT
+                                ).show();
+
+                            },
+                            calendar.get(Calendar.YEAR),
+                            calendar.get(Calendar.MONTH),
+                            calendar.get(Calendar.DAY_OF_MONTH)
+                    );
+
+            datePickerDialog.show();
+        }
+    }

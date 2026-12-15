@@ -183,4 +183,49 @@ public class BookingDao {
         db.close();
 
     }
+
+    //Retrieve relevant bookings based on date user has selected
+    public List<Booking> getBookingByDate(String date) {
+
+        List<Booking> bookingList = new ArrayList<>();
+
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT * FROM bookings WHERE date = ?",
+                new String[]{date}
+        );
+
+        if (cursor.moveToFirst()) {
+
+            int bookingId = cursor.getInt(0);
+            int userId = cursor.getInt(1);
+            int roomId = cursor.getInt(2);
+            String bookingDate = cursor.getString(3);
+            String startTime = cursor.getString(4);
+            String endTime = cursor.getString(5);
+            String reason = cursor.getString(6);
+            String status = cursor.getString(7);
+
+            Booking booking = new Booking(
+                    bookingId,
+                    userId,
+                    roomId,
+                    bookingDate,
+                    startTime,
+                    endTime,
+                    reason,
+                    status
+            );
+
+            //Add booking to the list
+            bookingList.add(booking);
+
+        }
+
+        cursor.close();
+        db.close();
+
+        return bookingList;
+    }
 }
