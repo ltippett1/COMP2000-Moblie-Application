@@ -24,6 +24,14 @@ import com.example.comp2000_moblieapplication.dao.RoomDao;
 import com.example.comp2000_moblieapplication.models.Booking;
 import com.example.comp2000_moblieapplication.models.Room;
 
+import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
+import android.widget.Button;
+import android.widget.Toast;
+
+import java.util.Calendar;
+import java.util.Locale;
+
 import java.util.List;
 
 public class ViewRoomAvailability extends AppCompatActivity {
@@ -33,11 +41,100 @@ public class ViewRoomAvailability extends AppCompatActivity {
     NavigationView navigationView;
     RecyclerView rvAvailability;
 
+    Button availabilityDate;
+    Button availabilityStartTime;
+    Button availabilityEndTime;
+    Button statusFilter;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_view_room_availability);
+
+        //Connect buttons
+        availabilityDate = findViewById(R.id.availabilityDate);
+        availabilityStartTime = findViewById(R.id.availabilityStartTime);
+        availabilityEndTime = findViewById(R.id.availabilityEndTime);
+        statusFilter = findViewById(R.id.statusFilter);
+
+        //Date Picker
+        availabilityDate.setOnClickListener(v -> {
+            Calendar calendar = Calendar.getInstance();
+
+            DatePickerDialog datePickerDialog =
+                    new DatePickerDialog(
+                            this,
+                            (view, year, month, dayofMonth) -> {
+
+                                String date = String.format(
+                                        Locale.getDefault(),
+                                        "%02d/%02d/%04d",
+                                        dayofMonth,
+                                        month + 1,
+                                        year
+                                );
+
+                                availabilityDate.setText(date);
+                            },
+                            calendar.get(Calendar.YEAR),
+                            calendar.get(Calendar.MONTH),
+                            calendar.get(Calendar.DAY_OF_MONTH)
+                    ) ;
+            datePickerDialog.show();
+        });
+
+        //Allow users to select a start time
+        availabilityStartTime.setOnClickListener(v -> {
+
+            Calendar calendar = Calendar.getInstance();
+
+            TimePickerDialog timePickerDialog =
+                    new TimePickerDialog(
+                            this,
+                            (view, hourOfDay, minute) -> {
+
+                                String time = String.format(
+                                        Locale.getDefault(),
+                                        "%02d:%02d",
+                                        hourOfDay,
+                                        minute
+                                );
+                                availabilityStartTime.setText(time);
+                            },
+                            calendar.get(Calendar.HOUR_OF_DAY),
+                            calendar.get(Calendar.MINUTE),
+                            true
+                            );
+                            timePickerDialog.show();
+
+        });
+
+        //Select an end time
+        availabilityEndTime.setOnClickListener(v -> {
+
+            Calendar calendar = Calendar.getInstance();
+
+            TimePickerDialog timePickerDialog =
+                    new TimePickerDialog(
+                            this,
+                            (view, hourOfDay, minute) -> {
+
+                                String time = String.format(
+                                        Locale.getDefault(),
+                                        "%02d:%02d",
+                                        hourOfDay,
+                                        minute
+                                );
+
+                                availabilityEndTime.setText(time);
+                            },
+                            calendar.get(android.icu.util.Calendar.HOUR_OF_DAY),
+                            calendar.get(Calendar.MINUTE),
+                            true
+                            );
+                    timePickerDialog.show();
+        });
 
         rvAvailability =
                 findViewById(R.id.rvAvailability);
