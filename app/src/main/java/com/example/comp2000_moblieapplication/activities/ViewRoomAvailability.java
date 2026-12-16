@@ -46,6 +46,12 @@ public class ViewRoomAvailability extends AppCompatActivity {
     Button availabilityEndTime;
     Button statusFilter;
 
+    private String selectedDate = null;
+    private String selectedStartTime = null;
+    private String selectedEndTime = null;
+
+    private AvailabilityAdapter availabilityAdapter;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -76,6 +82,16 @@ public class ViewRoomAvailability extends AppCompatActivity {
                                 );
 
                                 availabilityDate.setText(date);
+
+                                //Save selected date
+                                selectedDate = date;
+
+                                //Refresh availability
+                                availabilityAdapter.updateSelectedPeriod(
+                                        selectedDate,
+                                        selectedStartTime,
+                                        selectedEndTime
+                                );
                             },
                             calendar.get(Calendar.YEAR),
                             calendar.get(Calendar.MONTH),
@@ -101,6 +117,15 @@ public class ViewRoomAvailability extends AppCompatActivity {
                                         minute
                                 );
                                 availabilityStartTime.setText(time);
+
+                                //Save selected start time
+                                selectedStartTime = time;
+
+                                availabilityAdapter.updateSelectedPeriod(
+                                        selectedDate,
+                                        selectedStartTime,
+                                        selectedEndTime
+                                );
                             },
                             calendar.get(Calendar.HOUR_OF_DAY),
                             calendar.get(Calendar.MINUTE),
@@ -128,8 +153,17 @@ public class ViewRoomAvailability extends AppCompatActivity {
                                 );
 
                                 availabilityEndTime.setText(time);
+
+                                //Save selected end time
+                                selectedEndTime = time;
+
+                                availabilityAdapter.updateSelectedPeriod(
+                                        selectedDate,
+                                        selectedStartTime,
+                                        selectedEndTime
+                                );
                             },
-                            calendar.get(android.icu.util.Calendar.HOUR_OF_DAY),
+                            calendar.get(Calendar.HOUR_OF_DAY),
                             calendar.get(Calendar.MINUTE),
                             true
                             );
@@ -151,17 +185,21 @@ public class ViewRoomAvailability extends AppCompatActivity {
         List<Booking> bookingList =
                 bookingDao.getAllBookings();
 
-        AvailabilityAdapter adapter =
+        availabilityAdapter =
                 new AvailabilityAdapter(
                         roomList,
-                        bookingList
+                        bookingList,
+                        selectedDate,
+                        selectedStartTime,
+                        selectedEndTime
+
                 );
 
         rvAvailability.setLayoutManager(
                 new LinearLayoutManager(this)
         );
 
-        rvAvailability.setAdapter(adapter);
+        rvAvailability.setAdapter(availabilityAdapter);
 
         //to find the variables
         drawerLayout = findViewById(R.id.main);
