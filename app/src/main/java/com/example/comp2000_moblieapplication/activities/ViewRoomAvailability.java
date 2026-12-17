@@ -1,5 +1,6 @@
 package com.example.comp2000_moblieapplication.activities;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -63,6 +64,37 @@ public class ViewRoomAvailability extends AppCompatActivity {
         availabilityStartTime = findViewById(R.id.availabilityStartTime);
         availabilityEndTime = findViewById(R.id.availabilityEndTime);
         statusFilter = findViewById(R.id.statusFilter);
+
+        //This will allow users to filter rooms by availability
+        statusFilter.setOnClickListener(v -> {
+
+            String[] options = {
+                    "All Rooms",
+                    "Booked Rooms",
+                    "Available Rooms"
+            };
+
+            new AlertDialog.Builder(this)
+                    .setTitle("Filter Rooms")
+                    .setItems(options, (dialog, which) -> {
+
+                        String selectedFilter;
+
+                        if (which == 1) {
+                            selectedFilter = "Booked";
+                        } else if (which == 2) {
+                            selectedFilter = "Available";
+                        } else {
+                            selectedFilter = "All";
+                        }
+
+                        availabilityAdapter.updateStatusFilter(
+                                selectedFilter
+                        );
+
+                        statusFilter.setText(options[which]);
+                    }).show();
+        });
 
         //Date Picker
         availabilityDate.setOnClickListener(v -> {

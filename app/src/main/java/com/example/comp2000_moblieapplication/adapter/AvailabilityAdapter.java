@@ -12,6 +12,7 @@ import com.example.comp2000_moblieapplication.models.Booking;
 import com.example.comp2000_moblieapplication.models.Room;
 
 import java.util.List;
+import java.util.ArrayList;
 
 import android.util.Log;
 
@@ -20,10 +21,14 @@ public class AvailabilityAdapter
 
     private List<Room> roomList;
     private List<Booking> bookingList;
+    private List<Room> allRooms;
     //Select date and time
     private String selectedDate;
     private  String selectedStartTime;
     private String selectedEndTime;
+
+    //This will control what rooms are displayed
+    private String statusFilter = "All";
 
     public AvailabilityAdapter(
             List<Room> roomList,
@@ -32,7 +37,8 @@ public class AvailabilityAdapter
             String selectedStartTime,
             String selectedEndTime) {
 
-        this.roomList = roomList;
+        this.allRooms = new ArrayList<>(roomList);
+        this.roomList = new ArrayList<>(roomList);
         this.bookingList = bookingList;
         this.selectedDate = selectedDate;
         this.selectedStartTime = selectedStartTime;
@@ -53,9 +59,18 @@ public class AvailabilityAdapter
                             " End: " + selectedEndTime
             );
 
-            //Refresh room cards
-            notifyDataSetChanged();
+            filterRooms();
+
         }
+
+        //Update the room status filter
+    public void updateStatusFilter(String filter) {
+
+        this.statusFilter = filter;
+
+        filterRooms();
+    }
+
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
 
@@ -195,6 +210,113 @@ public class AvailabilityAdapter
             }
         }
     }
+
+    private boolean isRoomBooked(Room room) {
+
+        for (Booking booking : bookingList) {
+
+            boolean sameRoom =
+                    booking.getRoomId() == room.getRoomId();
+
+            boolean matchesDate =
+                    selectedDate == null ||
+                            selectedDate.equals(booking.getDate());
+
+            boolean approved =
+                    "Approved".equalsIgnoreCase(
+                            booking.getStatus()
+                    );
+
+            boolean matchesTime = true;
+
+            if (selectedStartTime != null &&
+            selectedEndTime != null) {
+
+                matchesTime =
+                        selectedStartTime.compareTo(
+                                booking.getEndTime()
+                        ) < 0
+                        &&
+                                selectedEndTime.compareTo(
+                                        booking.getStartTime()
+                                ) > 0;
+            } else if (selectedStartTime != null) {
+
+                matchesTime =
+                        selectedStartTime.compareTo(
+                                booking.getStartTime()
+                        ) >= 0
+                        &&
+                                selectedStartTime.compareTo(
+                                        booking.getEndTime()
+                                ) < 0;
+            } else if (selectedEndTime != null) {
+
+                matchesTime =
+                        selectedEndTime.compareTo(
+                                booking.getStartTime()
+                        ) >= 0
+                        &&
+                                selectedEndTime.compareTo(
+                                        booking.getEndTime()
+                                ) < 0;
+            }
+
+            if (sameRoom && matchesDate && approved && matchesTime) {
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void filterRooms() {
+
+        //Check if the selected time range is invalid
+        boolean invalidTimeRange =
+                selectedStartTime != null &&
+                        selectedEndTime != null &&
+                        selectedStartTime.compareTo(selectedEndTime) >=0;
+
+        if (invalidTimeRange) {
+
+            roomList.clear();
+            roomList.addAll(allRooms);
+
+            //Refresh room cards
+            notifyDataSetChanged();
+
+            return;
+        }
+
+        roomList.clear();
+
+            //Check every room
+            for (Room room : allRooms) {
+
+                boolean booked = isRoomBooked(room);
+
+                //Display all rooms
+                if (statusFilter.equals("All")) {
+
+                    roomList.add(room);
+
+                    //Display only booked rooms
+                } else if (statusFilter.equals("Booked") && booked) {
+
+                    roomList.add(room);
+
+                    //Display only available rooms
+                } else if (statusFilter.equals("Available") && !booked) {
+
+                    roomList.add(room);
+                }
+            }
+
+            //Refresh RecycleView
+            notifyDataSetChanged();
+        }
 
     @Override
     public int getItemCount() {
