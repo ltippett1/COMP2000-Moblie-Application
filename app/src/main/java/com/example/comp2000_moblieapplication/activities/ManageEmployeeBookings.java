@@ -23,6 +23,7 @@ import com.example.comp2000_moblieapplication.dao.BookingDao;
 import com.example.comp2000_moblieapplication.models.Booking;
 import com.example.comp2000_moblieapplication.adapter.ManagerBookingAdapter;
 
+import java.util.ArrayList;
 import java.util.List;
 
 //Allow clickable date
@@ -61,7 +62,7 @@ public class ManageEmployeeBookings extends AppCompatActivity {
             BookingDao bookingDao = new BookingDao(this);
 
             List<Booking> allBookings =
-                    bookingDao.getAllBookings();
+                    getPendingBookings(bookingDao.getAllBookings());
 
             //An adapter containing all the bookings
             ManagerBookingAdapter adapter =
@@ -86,7 +87,7 @@ public class ManageEmployeeBookings extends AppCompatActivity {
                 new BookingDao(this);
 
         List<Booking> bookingList =
-                bookingDao.getAllBookings();
+                getPendingBookings(bookingDao.getAllBookings());
 
         ManagerBookingAdapter adapter =
                 new ManagerBookingAdapter(
@@ -159,6 +160,20 @@ public class ManageEmployeeBookings extends AppCompatActivity {
         });
     }
 
+    //Only show bookings waiting for approval
+    private List<Booking> getPendingBookings(List<Booking> bookings) {
+
+        List<Booking> pendingBookings = new ArrayList<>();
+
+        for (Booking booking : bookings) {
+
+            if ("Pending".equalsIgnoreCase(booking.getStatus())) {
+                pendingBookings.add(booking);
+            }
+        }
+        return pendingBookings;
+    }
+
     //Allow manager to select a date to find certain rooms
     private void dateBookings() {
 
@@ -183,7 +198,7 @@ public class ManageEmployeeBookings extends AppCompatActivity {
 
                                 //Retrieve bookings based on dates
                                 List<Booking> filteredBookings =
-                                        bookingDao.getBookingByDate(date);
+                                        getPendingBookings(bookingDao.getBookingByDate(date));
 
                                 ManagerBookingAdapter adapter =
                                         new ManagerBookingAdapter(

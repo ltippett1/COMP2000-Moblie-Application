@@ -127,7 +127,6 @@ public class ManagerBookingAdapter
                     new BookingDao(context);
 
             //Change booking status
-
             bookingDao.updateBookingStatus(
                     booking.getBookingId(),
                     "Approved"
@@ -137,7 +136,7 @@ public class ManagerBookingAdapter
                     "Approved"
             );
 
-            notifyItemChanged(position);
+            removeBooking(booking);
         });
 
         holder.btnReject.setOnClickListener(v -> {
@@ -146,7 +145,6 @@ public class ManagerBookingAdapter
                     new BookingDao(context);
 
             //Change booking status
-
             bookingDao.updateBookingStatus(
                     booking.getBookingId(),
                     "Rejected"
@@ -156,8 +154,21 @@ public class ManagerBookingAdapter
                     "Rejected"
             );
 
-            notifyItemChanged(position);
+            removeBooking(booking);
         });
+    }
+
+    //Remove a processed booking from the waiting list
+    private void removeBooking(Booking booking) {
+
+        int position = bookingList.indexOf(booking);
+
+        if (position != -1) {
+
+            bookingList.remove(position);
+
+            notifyItemRemoved(position);
+        }
     }
 
     @Override
