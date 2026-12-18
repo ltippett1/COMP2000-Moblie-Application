@@ -9,6 +9,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp2000_moblieapplication.R;
+import com.example.comp2000_moblieapplication.api.UserService;
 import android.content.Intent;
 import android.widget.Button;
 
@@ -21,6 +22,9 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
+
+        //Test retrieving users from the uni API
+        UserService.getALlUsers(this);
 
         //Link the button to my id in the XML file so once they login in they get taken to the right page
         loginButton = findViewById(R.id.loginButton);
