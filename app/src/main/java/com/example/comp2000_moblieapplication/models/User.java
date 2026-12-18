@@ -1,18 +1,27 @@
 package com.example.comp2000_moblieapplication.models;
 
+import com.google.gson.annotations.SerializedName;
 public class User {
 
     //Fields to store the information
-    private int userId;
+
+    @SerializedName("_id")
+    private String userId;
     private String username;
     private String password;
+
+    @SerializedName("firstname")
     private String firstName;
+
+    @SerializedName("lastname")
     private String lastName;
     private String email;
     private String contact;
+
+    @SerializedName("usertype")
     private String userType;
     //Constructor to help create new objects
-    public User(int userId, String username,  String password, String firstName, String lastName, String email, String contact, String userType) {
+    public User(String userId, String username,  String password, String firstName, String lastName, String email, String contact, String userType) {
         this.userId = userId;
         this.username = username;
         this.password = password;
@@ -24,11 +33,11 @@ public class User {
     }
 
 //Getter to read a value and Setters to change a value
-    public int getUserId() {
+    public String getUserId() {
         return userId;
     }
 
-    public void setUserId(int userId) {
+    public void setUserId(String userId) {
         this.userId = userId;
     }
 

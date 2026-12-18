@@ -38,6 +38,8 @@ import android.app.TimePickerDialog;
 import java.util.Calendar;
 import java.util.Locale;
 
+import com.example.comp2000_moblieapplication.session.SessionManager;
+
 /*
 //Test Room database
 import com.example.comp2000_moblieapplication.models.Room;
@@ -77,6 +79,25 @@ public class BookRoom extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_book_room);
+
+        SessionManager sessionManager = new SessionManager(this);
+
+        if (sessionManager.getRole() == null) {
+
+            Intent intent = new Intent(
+                    BookRoom.this,
+                    MainActivity.class
+            );
+
+            intent.setFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK |
+                            Intent.FLAG_ACTIVITY_CLEAR_TASK
+            );
+
+            startActivity(intent);
+            finish();
+            return;
+        }
 
         rvRooms = findViewById(R.id.rvRooms);
 
@@ -150,7 +171,6 @@ public class BookRoom extends AppCompatActivity {
 
  */
 
-
 /*
         //Testing room database
 
@@ -188,11 +208,21 @@ public class BookRoom extends AppCompatActivity {
 
  */
 
-
         //to find the variables
         drawerLayout = findViewById(R.id.main);
         menuButton = findViewById(R.id.menuButton);
         navigationView = findViewById(R.id.navigationView);
+
+        //Stop employees seeing manager pages
+        boolean isManager = sessionManager.isManager();
+
+        navigationView.getMenu()
+                .findItem(R.id.nav_manage_bookings)
+                        .setVisible(isManager);
+
+        navigationView.getMenu()
+                .findItem(R.id.nav_room_availability)
+                        .setVisible(isManager);
 
         //This will open the drawer when clicked by the user
         menuButton.setOnClickListener(v -> {
@@ -218,23 +248,53 @@ public class BookRoom extends AppCompatActivity {
 
             else if (id == R.id.nav_manage_bookings) {
 
-                startActivity(new Intent(
-                        BookRoom.this,
-                        ManageEmployeeBookings.class));
+                if (sessionManager.isManager()) {
+
+                    startActivity(new Intent(
+                            BookRoom.this,
+                            ManageEmployeeBookings.class));
+                } else {
+                    Toast.makeText(
+                            this,
+                            "Manager access only",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                }
             }
 
             else if (id == R.id.nav_room_availability) {
 
-                startActivity(new Intent(
-                        BookRoom.this,
-                        ViewRoomAvailability.class));
+                if (sessionManager.isManager()) {
+
+                    startActivity(new Intent(
+                            BookRoom.this,
+                            ViewRoomAvailability.class));
+                } else {
+                    Toast.makeText(
+                            this,
+                            "Manager access only",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                }
             }
 
             else if (id == R.id.nav_logout) {
 
-                startActivity(new Intent(
+                sessionManager.logout();
+
+                Intent intent = new Intent(
                         BookRoom.this,
-                        MainActivity.class));
+                        MainActivity.class
+                );
+
+                intent.setFlags(
+                        Intent.FLAG_ACTIVITY_NEW_TASK |
+                                Intent.FLAG_ACTIVITY_CLEAR_TASK
+                );
+
+                startActivity(intent);
+                finish();
+
             }
             drawerLayout.closeDrawer(GravityCompat.START);
 
